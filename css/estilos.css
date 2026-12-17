@@ -1,0 +1,40 @@
+body {
+    background-color: #F7E396;
+}
+
+#mimenu {
+    background-color: #D92323;
+}
+
+#relleno {
+    background-color: #F5B800;
+    color: black;
+    border: 2px solid black;
+}
+
+#cuadro {
+    background-color: #D92323;
+}
+
+.titulo-pampeño {
+    color: #D92323;
+}
+
+.titulo {
+    color: #D92323;
+    font-weight: bold;
+}
+
+#textoacerca {
+    text-align: justify;
+}
+#texto 
+{
+    color: #D92323;
+}
+.h4{
+    color: #D92323;
+}
+.xd{
+    color: #D92323;
+}

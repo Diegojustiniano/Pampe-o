@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pampeño-Ubicaciones</title>
+    <link rel="icon" href="img/Logo sin fondo.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg" id="mimenu">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">
+                <img src="img/Logo sin fondo.png" alt="Bootstrap" width="30" height="24">PAMPEÑO
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+                aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="index.html">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Acerca de Nosotros.html">Acerca de Nosotros</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                            Productos y más
+                        </a>
+                        <ul class="dropdown-menu" id="cuadro" >
+                            <li><a class="dropdown-item" href="Comidas.html">Comidas</a></li>
+                            <li><a class="dropdown-item" href="sodas.html">Sodas</a></li>
+                            <li><a class="dropdown-item" href="ubicaciones.html">Ubicaciones</a></li>
+                        
+                          </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Contactos.html">Contactos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="galeria.html">Galería de Fotos</a>
+                    </li>
+                </ul>
+                <form class="d-flex" role="search">
+                    <input class="form-control me-2" type="search" placeholder="Buscar" aria-label="Search" id="relleno" />
+                    <button class="btn btn-outline-success" type="submit" id="relleno">Buscar</button>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+
+<!-- Título principal -->
+  <div class="bg-danger text-white text-center py-4 mb-4">
+    <h1 class="h3 mb-1">Sucursales - Pollos Pampeño y Pampeño Burger</h1>
+    <p class="mb-0">Elige una sucursal para ver su ubicación en Google Maps</p>
+  </div>
+
+  <!-- Contenedor principal -->
+  <div class="container mb-5">
+    <div class="card shadow-sm">
+      <div class="card-body">
+
+        <!-- Selector de las 14 sucursales -->
+        <label for="sucursal" class="form-label fw-bold">Selecciona una sucursal:</label>
+        <select id="sucursal" class="form-select mb-3" onchange="mostrarMapa()">
+          <option value="Pollos Pampeño Equipetrol Santa Cruz Bolivia">1. Pollos Pampeño - Equipetrol</option>
+          <option value="Pollos Pampeño 4to Anillo Banzer Santa Cruz Bolivia">2. Pollos Pampeño - Cristo Redentor (Banzer)</option>
+          <option value="Pollos Pampeño Av Irala Santa Cruz Bolivia">3. Pollos Pampeño - Av. Irala</option>
+          <option value="Pollos Pampeño Santos Dumont Santa Cruz Bolivia">4. Pollos Pampeño - Santos Dumont</option>
+          <option value="Pollos Pampeño Doble Via La Guardia Santa Cruz Bolivia">5. Pollos Pampeño - Doble Vía La Guardia</option>
+          <option value="Pollos Pampeño Pampa de la Isla Santa Cruz Bolivia">6. Pollos Pampeño - Pampa de la Isla</option>
+          <option value="Pollos Pampeño Plan 3000 Santa Cruz Bolivia">7. Pollos Pampeño - Plan 3000</option>
+          <option value="Pollos Pampeño Av Busch Santa Cruz Bolivia">8. Pollos Pampeño - Av. Busch</option>
+          <option value="Pollos Pampeño Mutualista Santa Cruz Bolivia">9. Pollos Pampeño - Mutualista</option>
+          <option value="Pollos Pampeño Radial 26 Santa Cruz Bolivia">10. Pollos Pampeño - Radial 26</option>
+          <option value="Pampeño Burger Equipetrol Santa Cruz Bolivia">11. Pampeño Burger - Equipetrol</option>
+          <option value="Las Brisas Centro Comercial Santa Cruz Bolivia">12. Pampeño Burger - Las Brisas</option>
+          <option value="Ventura Mall Santa Cruz Bolivia">13. Pampeño Burger - Ventura Mall</option>
+          <option value="Pampeño Burger Av Beni Santa Cruz Bolivia">14. Pampeño Burger - Av. Beni</option>
+        </select>
+
+        <!-- Mapa de Google Maps -->
+        <div class="ratio ratio-16x9 mb-3">
+          <iframe
+            id="mapa"
+            src="https://www.google.com/maps?q=Pollos%20Pampe%C3%B1o%20Equipetrol%20Santa%20Cruz%20Bolivia&output=embed"
+            allowfullscreen
+            loading="lazy">
+          </iframe>
+        </div>
+
+        <!-- Enlace de respaldo por si el navegador bloquea el mapa incrustado -->
+        <div class="text-end">
+          <a id="enlace-maps" href="https://www.google.com/maps/search/?api=1&query=Pollos+Pampe%C3%B1o+Equipetrol+Santa+Cruz+Bolivia" target="_blank" class="btn btn-outline-danger btn-sm">
+            Abrir en Google Maps
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript sencillo -->
+  <script>
+    function mostrarMapa() {
+      const lugar = document.getElementById("sucursal").value;
+      const textoCodificado = encodeURIComponent(lugar);
+
+      // Cambia el mapa incrustado
+      document.getElementById("mapa").src =
+        "https://www.google.com/maps?q=" + textoCodificado + "&output=embed";
+
+      // Actualiza también el botón de abrir en Google Maps
+      document.getElementById("enlace-maps").href =
+        "https://www.google.com/maps/search/?api=1&query=" + textoCodificado;
+    }
+  </script>
+
+
+
+
+    
+
+
+    
+
+
+
+
+
+<div class="container">
+    <footer class="d-flex flex-wrap justify-content-between align-items-center py-3 my-4 border-top border-danger border-3">
+      <div class="col-md-4 d-flex align-items-center"> <a href="/" class="mb-3 me-2 mb-md-0 text-body-secondary text-decoration-none lh-1" aria-label="Bootstrap"> <svg class="bi" width="30" height="24" aria-hidden="true">
+            <use xlink:href="#bootstrap"></use>
+          </svg> </a> <span class="mb-3 mb-md-0 text-body-secondary" id="texto"></span><h5 id="texto">© 2026 PAMPEÑO</h5> </div>
+      <ul class="nav col-md-4 justify-content-end list-unstyled d-flex">
+        <li class="ms-3"><a href="https://www.facebook.com/veymar.daza.barrio?locale=es_LA" class="bi bi-facebook"></a><i ></i></li>
+        <li class="ms-3"><a href="https://www.instagram.com/pollo_pampeno_/" class="bi bi-instagram"></a><i ></i></li>
+         <li class="ms-3"><a href="https://www.tiktok.com/@pollo_el_pampe" class="bi bi-tiktok"></a><i ></i></li>
+      </ul>
+    </footer>
+  </div>
+    
+     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"crossorigin="anonymous"></script>
+</body>
+
+</html>
